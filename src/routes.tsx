@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   Link,
   Navigate,
@@ -11,7 +10,6 @@ import {
 import { GuestOnly, RequireAuth } from "@/components/RequireAuth";
 import { SessionProvider } from "@/components/SessionProvider";
 import { Toaster } from "@/components/ui/sonner";
-import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { SignInPage } from "@/pages/SignInPage";
@@ -45,9 +43,6 @@ function NotFoundComponent() {
 function ErrorComponent() {
   const error = useRouteError();
   console.error(error);
-  useEffect(() => {
-    reportLovableError(error, { boundary: "react_router_root_error_element" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">

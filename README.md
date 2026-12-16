@@ -1,20 +1,12 @@
-# Screenshot Made Exact
+# Video Speed Reader
 
-Implement exactly the screenshot and nothing else
+Upload long-form video and get a clean transcript in three minutes.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/21ca2335-a215-4c5d-b65a-f2b7b487266d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+A static Vite + React single-page app with client-side routing (React Router), styled with Tailwind CSS, using Supabase for email/password auth.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js (or Bun).
 
 ```sh
 git clone <this-repository-url>
@@ -23,10 +15,18 @@ npm i
 npm run dev
 ```
 
-## Deploying to Vercel
+## Environment variables
 
-This is a static Vite + React single-page app with client-side routing (React Router).
+The app reads its Supabase settings from two Vite variables (see `.env.example`):
+
+| Variable | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase publishable key (`sb_publishable_…`, browser-safe, RLS-gated) |
+
+## Deploying to Vercel
 
 - `npm run build` runs `vite build` and writes the static site to `dist/`.
 - `vercel.json` rewrites every path to `/index.html`, so deep links like `/app` load the SPA and resolve client-side.
-- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the Vercel project if they are not provided by `.env`.
+- Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. Vite inlines them at build time.
+- In Supabase → Authentication → URL Configuration, set the Site URL (and redirect URLs) to your Vercel domain so confirmation emails link back to it.
