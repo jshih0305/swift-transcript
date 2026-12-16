@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Use Lovable Cloud email/password Auth with the built-in `auth.users` only for v1; no application tables are needed for the landing page and placeholder dashboard.
+- Keep protected pages under `src/routes/_authenticated/` and public auth screens at top level so the session gate runs before protected UI renders.
+- `SessionProvider` owns the single auth-state listener; other components read its context instead of adding competing subscriptions.
+- Name React component files `PascalCase.tsx` and non-component utilities/hooks in camelCase to keep the growing project easy to navigate.
