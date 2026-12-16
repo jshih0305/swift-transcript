@@ -27,8 +27,8 @@ export function DashboardPage() {
       />
       <main className="page-ambient relative min-h-screen overflow-hidden bg-background">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-35" />
-        <header className="relative z-10 border-b border-border/70 bg-background/60 backdrop-blur-xl">
-          <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+        <header className="site-header sticky top-0 z-10">
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
             <Brand />
             <button
               type="button"
@@ -52,8 +52,8 @@ export function DashboardPage() {
               <Sparkles className="size-3.5" aria-hidden="true" />
               Your workspace
             </div>
-            <h1 className="break-words text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-              Hi <span className="text-gradient">{user.email}</span>
+            <h1 className="break-words text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              Hi <span className="text-heading">{user.email}</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground">
               歡迎來到你的 Video Speed Reader 工作區。
@@ -61,7 +61,7 @@ export function DashboardPage() {
           </section>
 
           <section
-            className="glass-panel mt-12 max-w-3xl rounded-3xl p-7 sm:p-10"
+            className="glass-panel mt-12 max-w-3xl rounded-2xl p-7 sm:p-10"
             aria-labelledby="dashboard-status"
           >
             <div className="icon-tile size-12 rounded-2xl">
@@ -70,7 +70,7 @@ export function DashboardPage() {
             <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-primary-glow">
               Milestone 01 complete
             </p>
-            <h2 id="dashboard-status" className="mt-3 text-2xl font-semibold tracking-tight">
+            <h2 id="dashboard-status" className="section-title mt-3 text-2xl">
               Your dashboard is coming soon.
             </h2>
             <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">

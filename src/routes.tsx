@@ -22,7 +22,7 @@ function NotFoundComponent() {
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">
           Lost in the timeline
         </p>
-        <h1 className="mt-4 text-7xl font-bold tracking-tighter text-foreground">404</h1>
+        <h1 className="figure mt-4 text-8xl font-bold text-heading">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           The page you’re looking for doesn’t exist or has been moved.

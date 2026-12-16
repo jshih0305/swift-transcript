@@ -83,7 +83,7 @@ export function AuthPage({ mode }: AuthPageProps) {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:pb-24 lg:pt-16">
         <section className="mx-auto w-full max-w-md">
           {confirmationEmail ? (
-            <div className="glass-panel rounded-3xl p-7 text-center sm:p-9" role="status">
+            <div className="glass-panel rounded-2xl p-7 text-center sm:p-9" role="status">
               <div className="icon-tile mx-auto size-14 rounded-2xl">
                 <MailCheck className="size-6" aria-hidden="true" />
               </div>
@@ -110,7 +110,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary-glow">
                   {isSignUp ? "Start reading faster" : "Welcome back"}
                 </p>
-                <h1 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                <h1 className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
                   {isSignUp ? "Create your account" : "Sign in to your account"}
                 </h1>
                 <p className="mt-3 text-muted-foreground">
@@ -118,7 +118,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="glass-panel rounded-3xl p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-6 sm:p-8">
                 <div className="space-y-5">
                   <div>
                     <label htmlFor="email" className="mb-2 block text-sm font-medium">
@@ -196,13 +196,13 @@ export function AuthPage({ mode }: AuthPageProps) {
         </section>
 
         <aside className="hidden lg:block" aria-label="Product benefits">
-          <div className="float-slow glass-panel relative mx-auto max-w-md rounded-[2rem] p-8">
+          <div className="float-slow panel-gradient relative mx-auto max-w-md rounded-2xl p-8">
             <div className="absolute -right-10 -top-10 -z-10 size-44 rounded-full bg-primary/15 blur-3xl" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-glow">Less watching. More creating.</p>
             <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight">
               Long videos.
               <br />
-              <span className="text-gradient">Clear next steps.</span>
+              <span className="text-heading">Clear next steps.</span>
             </h2>
             <div className="mt-9 space-y-5">
               {["Chinese & English transcription", "Background processing", "Commercial-use ready"].map((benefit) => (

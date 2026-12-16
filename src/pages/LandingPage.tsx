@@ -89,16 +89,16 @@ function HeaderAuthAction() {
 function WorkflowPreview() {
   return (
     <div className="relative mx-auto w-full max-w-lg lg:ml-auto">
-      <div className="absolute -inset-12 -z-10 rounded-full bg-primary/10 blur-3xl" />
-      <div className="float-slow glass-panel overflow-hidden rounded-[1.75rem]">
-        <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+      <div className="absolute -inset-12 -z-10 rounded-full bg-primary/5 blur-3xl" />
+      <div className="float-slow panel-gradient overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span className="status-pulse size-2 rounded-full bg-chart-2" />
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-xs font-medium text-[var(--panel-muted)]">
               Transcription workspace
             </span>
           </div>
-          <span className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
+          <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--panel-text)]">
             Auto processed
           </span>
         </div>
@@ -106,10 +106,10 @@ function WorkflowPreview() {
         <div className="p-6 sm:p-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-glow">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--panel-muted)]">
                 Ready in
               </p>
-              <p className="mt-2 text-6xl font-semibold tracking-[-0.07em] sm:text-7xl">03:00</p>
+              <p className="figure mt-2 text-6xl font-bold leading-none sm:text-7xl">03:00</p>
             </div>
             <div className="icon-tile mb-2 size-11 rounded-2xl">
               <Sparkles className="size-5" aria-hidden="true" />
@@ -117,13 +117,13 @@ function WorkflowPreview() {
           </div>
 
           <div
-            className="mt-8 flex h-24 items-center gap-1.5 rounded-2xl border border-border bg-background/55 px-5"
+            className="mt-8 flex h-24 items-center gap-1.5 rounded-xl border border-white/10 bg-black/15 px-5"
             aria-hidden="true"
           >
             {waveform.map((height, index) => (
               <span
                 key={`${height}-${index}`}
-                className="wave-bar w-full max-w-1.5 rounded-full bg-primary/75"
+                className="wave-bar w-full max-w-1.5 rounded-full bg-[var(--chart-mid)]"
                 style={{ height: `${height}%`, animationDelay: `${index * 70}ms` }}
               />
             ))}
@@ -137,14 +137,14 @@ function WorkflowPreview() {
             ].map((step) => (
               <div
                 key={step.label}
-                className="flex items-center gap-3 rounded-xl border border-border/70 bg-secondary/45 p-3.5"
+                className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3.5"
               >
                 <span className="icon-tile size-9 shrink-0 rounded-lg">
                   <step.icon className="size-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{step.label}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{step.detail}</p>
+                  <p className="mt-0.5 text-xs text-[var(--panel-muted)]">{step.detail}</p>
                 </div>
                 <Check className="size-4 text-chart-2" aria-hidden="true" />
               </div>
@@ -185,9 +185,11 @@ export function LandingPage() {
         ]}
       />
       <main className="page-ambient min-h-screen overflow-hidden bg-background">
-        <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
-          <Brand />
-          <HeaderAuthAction />
+        <header className="site-header sticky top-0 z-20">
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+            <Brand />
+            <HeaderAuthAction />
+          </div>
         </header>
 
         <section className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-24 lg:pt-28">
@@ -199,10 +201,10 @@ export function LandingPage() {
                   <Sparkles className="size-3.5" aria-hidden="true" />
                   Video Speed Reader
                 </div>
-                <h1 className="text-balance text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.055em] sm:text-6xl lg:text-[3.75rem]">
+                <h1 className="text-balance text-[2.65rem] font-bold leading-[1.15] tracking-[-0.03em] sm:text-6xl lg:text-[3.75rem]">
                   上傳影片，
                   <br />
-                  <span className="text-gradient">三分鐘內拿到逐字稿。</span>
+                  <span className="text-heading">三分鐘內拿到逐字稿。</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground sm:text-xl">
                   Upload your video, get a clean transcript in three minutes.
@@ -247,7 +249,7 @@ export function LandingPage() {
 
         <section
           id="features"
-          className="relative border-t border-border/70 bg-background/55 py-24 sm:py-28"
+          className="relative border-t border-border bg-[#081b21] py-24 sm:py-28"
         >
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
             <Reveal>
@@ -255,7 +257,7 @@ export function LandingPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-glow">
                   From video to value
                 </p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+                <h2 className="section-title mt-4 text-3xl sm:text-4xl">
                   Everything you need. Nothing to wait for.
                 </h2>
                 <p className="mt-4 text-muted-foreground">
@@ -290,7 +292,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <footer className="border-t border-border/70">
+        <footer className="border-t border-border">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <Brand />
             <p>© 2026 Video Speed Reader</p>
