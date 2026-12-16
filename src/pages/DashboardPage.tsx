@@ -2,6 +2,7 @@ import { ArrowUpRight, LoaderCircle, LogOut, Sparkles } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
 import { PageMeta } from "@/components/PageMeta";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuthenticatedUser } from "@/components/RequireAuth";
 import { useSignOut } from "@/hooks/useSignOut";
 
@@ -30,19 +31,22 @@ export function DashboardPage() {
         <header className="site-header sticky top-0 z-10">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
             <Brand />
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              disabled={isSigningOut}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
-            >
-              {isSigningOut ? (
-                <LoaderCircle className="size-4 animate-spin" />
-              ) : (
-                <LogOut className="size-4" />
-              )}
-              Sign out / 登出
-            </button>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => void signOut()}
+                disabled={isSigningOut}
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
+              >
+                {isSigningOut ? (
+                  <LoaderCircle className="size-4 animate-spin" />
+                ) : (
+                  <LogOut className="size-4" />
+                )}
+                Sign out / 登出
+              </button>
+            </div>
           </div>
         </header>
 

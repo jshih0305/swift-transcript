@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, LoaderCircle, LockKeyhole, Mail, MailChec
 import { useState, type FormEvent } from "react";
 
 import { Brand } from "@/components/Brand";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
 
 interface AuthPageProps {
@@ -71,13 +72,16 @@ export function AuthPage({ mode }: AuthPageProps) {
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Brand />
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Home / 首頁
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Home / 首頁
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:pb-24 lg:pt-16">

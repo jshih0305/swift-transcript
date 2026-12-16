@@ -15,6 +15,7 @@ import {
 import { Brand } from "@/components/Brand";
 import { PageMeta } from "@/components/PageMeta";
 import { Reveal } from "@/components/Reveal";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useSession } from "@/components/SessionProvider";
 import { useSignOut } from "@/hooks/useSignOut";
 
@@ -123,7 +124,7 @@ function WorkflowPreview() {
             {waveform.map((height, index) => (
               <span
                 key={`${height}-${index}`}
-                className="wave-bar w-full max-w-1.5 rounded-full bg-[var(--chart-mid)]"
+                className="wave-bar w-full max-w-1.5 rounded-full bg-[var(--panel-accent)]"
                 style={{ height: `${height}%`, animationDelay: `${index * 70}ms` }}
               />
             ))}
@@ -188,7 +189,10 @@ export function LandingPage() {
         <header className="site-header sticky top-0 z-20">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
             <Brand />
-            <HeaderAuthAction />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <ThemeToggle />
+              <HeaderAuthAction />
+            </div>
           </div>
         </header>
 
@@ -249,7 +253,7 @@ export function LandingPage() {
 
         <section
           id="features"
-          className="relative border-t border-border bg-[#081b21] py-24 sm:py-28"
+          className="relative border-t border-border bg-surface-alt py-24 sm:py-28"
         >
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
             <Reveal>
