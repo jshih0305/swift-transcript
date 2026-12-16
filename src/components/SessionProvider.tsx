@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
 import type { User } from "@supabase/supabase-js";
 import {
   createContext,
@@ -20,7 +19,6 @@ interface SessionValue {
 const SessionContext = createContext<SessionValue | undefined>(undefined);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -43,7 +41,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
       setUser(session?.user ?? null);
       setIsLoading(false);
-      void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
 
@@ -51,7 +48,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       isMounted = false;
       subscription.unsubscribe();
     };
-  }, [queryClient, router]);
+  }, [queryClient]);
 
   const value = useMemo(() => ({ user, isLoading }), [user, isLoading]);
 

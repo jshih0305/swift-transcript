@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, LockKeyhole, Mail, MailCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
@@ -46,14 +46,14 @@ export function AuthPage({ mode }: AuthPageProps) {
         if (signUpError) throw signUpError;
 
         if (data.session) {
-          await navigate({ to: "/app", replace: true });
+          await navigate("/app", { replace: true });
         } else {
           setConfirmationEmail(email);
         }
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
-        await navigate({ to: "/app", replace: true });
+        await navigate("/app", { replace: true });
       }
     } catch (caughtError) {
       setError(

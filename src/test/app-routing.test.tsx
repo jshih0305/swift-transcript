@@ -1,22 +1,23 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
+import { matchRoutes } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { routeTree } from "@/routeTree.gen";
+import { routes } from "@/routes";
 
-// Match routes without running loaders or rendering: auth guards need a live
-// session, and jsdom never loads the stylesheets React waits on.
+// Match routes without rendering: auth guards need a live Supabase session.
 describe("App routing", () => {
   it.each([
-    { path: "/", routeId: "/" },
-    { path: "/auth", routeId: "/auth" },
-    { path: "/signup", routeId: "/signup" },
-    { path: "/app", routeId: "/_authenticated/app" },
-  ])("matches $path to its page", ({ path, routeId }) => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    { path: "/", expected: undefined, index: true },
+    { path: "/auth", expected: "auth", index: false },
+    { path: "/signup", expected: "signup", index: false },
+    { path: "/app", expected: "app", index: false },
+    { path: "/sign-in", expected: "sign-in", index: false },
+    { path: "/sign-up", expected: "sign-up", index: false },
+    { path: "/does-not-exist", expected: "*", index: false },
+  ])("matches $path to its page", ({ path, expected, index }) => {
+    const matches = matchRoutes(routes, path);
+    const leaf = matches?.at(-1)?.route;
 
-    const matches = router.matchRoutes(path);
-
-    expect(matches.at(-1)?.routeId).toBe(routeId);
+    expect(leaf?.path).toBe(expected);
+    expect(Boolean(leaf?.index)).toBe(index);
   });
 });
