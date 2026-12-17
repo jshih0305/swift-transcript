@@ -31,3 +31,7 @@ dist-ssr
 next-env.d.ts
 out
 *.tsbuildinfo
+
+# Python worker
+worker/venv/
+__pycache__/
