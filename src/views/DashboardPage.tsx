@@ -1,37 +1,30 @@
-import { ArrowUpRight, LoaderCircle, LogOut, Sparkles } from "lucide-react";
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, LoaderCircle, LogOut, Sparkles, UploadCloud } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
-import { PageMeta } from "@/components/PageMeta";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { useAuthenticatedUser } from "@/components/RequireAuth";
 import { useSignOut } from "@/hooks/useSignOut";
 
-export function DashboardPage() {
-  const user = useAuthenticatedUser();
+export function DashboardPage({ email }: { email: string }) {
   const { signOut, isSigningOut } = useSignOut();
 
   return (
     <>
-      <PageMeta
-        title="Your dashboard — Video Speed Reader"
-        meta={[
-          {
-            name: "description",
-            content: "Your Video Speed Reader workspace and transcription dashboard.",
-          },
-          { property: "og:title", content: "Your dashboard — Video Speed Reader" },
-          { property: "og:description", content: "Your Video Speed Reader workspace." },
-          { property: "og:type", content: "website" },
-          { name: "twitter:card", content: "summary_large_image" },
-          { name: "robots", content: "noindex, nofollow" },
-        ]}
-      />
       <main className="page-ambient relative min-h-screen overflow-hidden bg-background">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-35" />
         <header className="site-header sticky top-0 z-10">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
             <Brand />
             <div className="flex items-center gap-2 sm:gap-3">
+              <Link
+                href="/upload"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <UploadCloud className="size-4" aria-hidden="true" />
+                Upload / 上傳影片
+              </Link>
               <ThemeToggle />
               <button
                 type="button"
@@ -57,7 +50,7 @@ export function DashboardPage() {
               Your workspace
             </div>
             <h1 className="break-words text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
-              Hi <span className="text-heading">{user.email}</span>
+              Hi <span className="text-heading">{email}</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground">
               歡迎來到你的 Video Speed Reader 工作區。

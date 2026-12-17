@@ -1,24 +1,23 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 
 export function useSignOut() {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
+  const router = useRouter();
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   const signOut = async () => {
     setIsSigningOut(true);
 
     try {
-      await queryClient.cancelQueries();
-      queryClient.clear();
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
-      await navigate("/auth", { replace: true });
+      router.replace("/sign-in");
+      router.refresh();
     } catch {
       toast.error("Could not sign out. Please try again. / 無法登出，請再試一次。");
     } finally {

@@ -12,7 +12,9 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-sans: "Geist", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Geist", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui,
+    sans-serif;
   --font-figure: "Barlow Semi Condensed", "Geist", ui-sans-serif, sans-serif;
   --color-heading: var(--heading);
   --color-text-tertiary: var(--text-tertiary);
@@ -198,7 +200,9 @@
   }
 
   .hero-grid {
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse at 50% 0%, black, transparent 70%);
     opacity: 0.35;
@@ -244,7 +248,9 @@
     border-radius: 9999px;
     background: var(--card);
     color: var(--muted-foreground);
-    transition: color 180ms ease, border-color 180ms ease;
+    transition:
+      color 180ms ease,
+      border-color 180ms ease;
   }
 
   .theme-toggle:hover {
@@ -274,7 +280,10 @@
     background: var(--card);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-panel);
-    transition: transform 240ms ease, border-color 240ms ease, background-color 240ms ease;
+    transition:
+      transform 240ms ease,
+      border-color 240ms ease,
+      background-color 240ms ease;
   }
 
   .feature-card::before {
@@ -310,7 +319,10 @@
     background: var(--background);
     color: var(--foreground);
     outline: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
   }
 
   .auth-input::placeholder {
@@ -326,7 +338,9 @@
   .reveal {
     opacity: 0;
     transform: translateY(22px);
-    transition: opacity 650ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 650ms ease,
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .reveal-visible {
@@ -349,25 +363,52 @@
 }
 
 @keyframes waveform {
-  0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
-  50% { transform: scaleY(1); opacity: 1; }
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes status-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--chart-2) 25%, transparent); }
-  50% { box-shadow: 0 0 0 6px transparent; }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--chart-2) 25%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .wave-bar,
   .float-slow,
-  .status-pulse { animation: none; }
-  .feature-card { transition: none; }
+  .status-pulse {
+    animation: none;
+  }
+  .feature-card {
+    transition: none;
+  }
 }

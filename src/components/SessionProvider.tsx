@@ -1,13 +1,7 @@
-import { useQueryClient } from "@tanstack/react-query";
+"use client";
+
 import type { User } from "@supabase/supabase-js";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -19,7 +13,6 @@ interface SessionValue {
 const SessionContext = createContext<SessionValue | undefined>(undefined);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -41,14 +34,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
       setUser(session?.user ?? null);
       setIsLoading(false);
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
 
     return () => {
       isMounted = false;
       subscription.unsubscribe();
     };
-  }, [queryClient]);
+  }, []);
 
   const value = useMemo(() => ({ user, isLoading }), [user, isLoading]);
 

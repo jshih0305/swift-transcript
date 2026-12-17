@@ -1,3 +1,5 @@
+"use client";
+
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -11,7 +13,7 @@ function readTheme(): Theme {
 }
 
 // Light/dark switch. The initial theme is applied before first paint by the inline script in
-// index.html (saved choice, else the system setting); this button flips it and saves the choice.
+// app/layout.tsx (saved choice, else the system setting); this button flips it and saves the choice.
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [theme, setTheme] = useState<Theme>(readTheme);
 

@@ -1,4 +1,6 @@
-import { Link } from "react-router";
+"use client";
+
+import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
@@ -13,7 +15,6 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
-import { PageMeta } from "@/components/PageMeta";
 import { Reveal } from "@/components/Reveal";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useSession } from "@/components/SessionProvider";
@@ -57,7 +58,7 @@ function HeaderAuthAction() {
     return (
       <div className="flex items-center gap-2">
         <Link
-          to="/app"
+          href="/app"
           className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
           Open app / 開啟應用程式
@@ -78,7 +79,7 @@ function HeaderAuthAction() {
 
   return (
     <Link
-      to="/auth"
+      href="/sign-in"
       className="button-glow inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary-glow sm:px-5"
     >
       Sign in / 登入
@@ -163,28 +164,6 @@ function WorkflowPreview() {
 export function LandingPage() {
   return (
     <>
-      <PageMeta
-        title="Video Speed Reader — Video to transcript in three minutes"
-        meta={[
-          {
-            name: "description",
-            content:
-              "Upload long-form video and get an accurate Chinese or English transcript in three minutes.",
-          },
-          {
-            property: "og:title",
-            content: "Video Speed Reader — Video to transcript in three minutes",
-          },
-          {
-            property: "og:description",
-            content:
-              "Accurate transcripts for creators, educators, and engineers. Delivered in three minutes.",
-          },
-          { property: "og:type", content: "website" },
-          { name: "twitter:card", content: "summary_large_image" },
-          { name: "robots", content: "index, follow" },
-        ]}
-      />
       <main className="page-ambient min-h-screen overflow-hidden bg-background">
         <header className="site-header sticky top-0 z-20">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -219,7 +198,7 @@ export function LandingPage() {
                 </p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
-                    to="/signup"
+                    href="/sign-up"
                     className="button-glow inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-glow"
                   >
                     Get started / 立即開始
