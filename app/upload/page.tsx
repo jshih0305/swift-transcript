@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { getCreditsBalance } from "@/lib/credits";
 import { createClient } from "@/lib/supabase/server";
 import { UploadPage } from "@/views/UploadPage";
 
@@ -18,12 +19,15 @@ export default async function Page() {
   if (!user) redirect("/sign-in");
 
   // RLS limits this to the user's own jobs; the explicit filter keeps the intent obvious.
-  const { data: jobs } = await supabase
-    .from("jobs")
-    .select("id, created_at, video_source_url, status")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(20);
+  const [{ data: jobs }, credits] = await Promise.all([
+    supabase
+      .from("jobs")
+      .select("id, created_at, video_source_url, status")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(20),
+    getCreditsBalance(supabase, user.id),
+  ]);
 
-  return <UploadPage jobs={jobs ?? []} />;
+  return <UploadPage jobs={jobs ?? []} credits={credits} />;
 }

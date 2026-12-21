@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { getCreditsBalance } from "@/lib/credits";
 import { createClient } from "@/lib/supabase/server";
 import { DashboardPage } from "@/views/DashboardPage";
 
@@ -17,5 +18,7 @@ export default async function Page() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");
 
-  return <DashboardPage email={user.email ?? ""} />;
+  const credits = await getCreditsBalance(supabase, user.id);
+
+  return <DashboardPage email={user.email ?? ""} credits={credits} />;
 }

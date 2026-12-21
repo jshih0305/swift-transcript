@@ -34,7 +34,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "language must be zh, en or ja" }, { status: 400 });
   }
 
-  // 2. Use the Supabase Secret key to insert the job + session rows.
+  // 2. Fast pre-check: block obviously empty balances here. The precise per-minute check
+  // runs on the worker once it knows the video's duration.
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("credits_balance")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!profile || Number(profile.credits_balance) < 1) {
+    return NextResponse.json(
+      { error: "insufficient credits — please buy more at /credits", code: "insufficient_credits" },
+      { status: 402 },
+    );
+  }
+
+  // 3. Use the Supabase Secret key to insert the job + session rows.
   // The user has already been authenticated above; Secret key bypasses RLS
   // so we can insert in one round-trip without policy ping-pong.
   const admin = createClient(
