@@ -5,11 +5,11 @@ import { ArrowRight, Sparkles, UploadCloud } from "lucide-react";
 
 import { AppHeader } from "@/components/AppHeader";
 
-export function DashboardPage({ email }: { email: string }) {
+export function DashboardPage({ email, credits }: { email: string; credits: number }) {
   return (
     <main className="page-ambient relative min-h-screen overflow-hidden bg-background">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-35" />
-      <AppHeader current="dashboard" />
+      <AppHeader current="dashboard" credits={credits} />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <section className="max-w-3xl">

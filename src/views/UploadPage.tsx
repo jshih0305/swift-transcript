@@ -2,6 +2,7 @@
 
 import { formatDistanceToNow } from "date-fns";
 import { ArrowRight, Download, FileText, LoaderCircle, RefreshCw } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
@@ -19,7 +20,16 @@ const STATUS_STYLES: Record<string, string> = {
   downloading: "border-border bg-secondary text-muted-foreground",
   transcribe: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
   done: "border-chart-2/30 bg-chart-2/10 text-chart-2",
+  error: "border-destructive/30 bg-destructive/10 text-destructive",
+  insufficient_credits: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
 };
+
+const STATUS_LABELS: Record<string, string> = {
+  insufficient_credits: "Not enough credits",
+};
+
+// Terminal states: no "in progress" pulse.
+const FINAL_STATUSES = new Set(["done", "error", "insufficient_credits"]);
 
 function truncate(text: string, max = 50) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
@@ -32,8 +42,10 @@ function StatusBadge({ status }: { status: string }) {
         STATUS_STYLES[status] ?? STATUS_STYLES["pending"]
       }`}
     >
-      {status !== "done" && <span className="status-pulse size-1.5 rounded-full bg-current" />}
-      {status}
+      {!FINAL_STATUSES.has(status) && (
+        <span className="status-pulse size-1.5 rounded-full bg-current" />
+      )}
+      {STATUS_LABELS[status] ?? status}
     </span>
   );
 }
@@ -104,11 +116,13 @@ function SubmitForm() {
   const [topic, setTopic] = useState("");
   const [language, setLanguage] = useState("zh");
   const [error, setError] = useState("");
+  const [needsCredits, setNeedsCredits] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
+    setNeedsCredits(false);
     setIsSubmitting(true);
 
     try {
@@ -121,6 +135,10 @@ function SubmitForm() {
           language,
         }),
       });
+      if (response.status === 402) {
+        setNeedsCredits(true);
+        return;
+      }
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? `Request failed (${response.status})`);
@@ -138,6 +156,10 @@ function SubmitForm() {
   return (
     <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-6 sm:p-8">
       <h2 className="section-title text-xl">New transcription / 新增轉錄</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Each minute of video uses 1 credit, rounded up. Failed jobs are free. / 每分鐘影片扣 1
+        點（無條件進位），失敗不扣點。
+      </p>
       <div className="mt-6 space-y-5">
         <div>
           <label htmlFor="video-url" className="mb-2 block text-sm font-medium">
@@ -189,6 +211,18 @@ function SubmitForm() {
         </div>
       </div>
 
+      {needsCredits && (
+        <p
+          role="alert"
+          className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-5 text-amber-800 dark:text-amber-200"
+        >
+          You don&apos;t have enough credits. / 點數不足。{" "}
+          <Link href="/credits" className="font-semibold underline underline-offset-2">
+            Buy credits / 購買點數
+          </Link>
+        </p>
+      )}
+
       {error && (
         <p
           role="alert"
@@ -216,13 +250,13 @@ function SubmitForm() {
   );
 }
 
-export function UploadPage({ jobs }: { jobs: JobRow[] }) {
+export function UploadPage({ jobs, credits }: { jobs: JobRow[]; credits: number }) {
   const router = useRouter();
 
   return (
     <main className="page-ambient relative min-h-screen overflow-hidden bg-background">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-35" />
-      <AppHeader current="upload" />
+      <AppHeader current="upload" credits={credits} />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl space-y-8 px-5 py-12 sm:px-8 sm:py-16">
         <div>
