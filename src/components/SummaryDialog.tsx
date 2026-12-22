@@ -41,19 +41,26 @@ export function SummaryDialog({ jobId, videoUrl }: { jobId: string; videoUrl: st
 
   return (
     <Dialog onOpenChange={handleOpenChange}>
-      <DialogTrigger className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-primary-glow transition-opacity hover:opacity-75">
+      <DialogTrigger className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm font-semibold text-primary-glow outline-offset-4 outline-ring transition-opacity hover:opacity-75">
         <Sparkles className="size-4" aria-hidden="true" />
         AI summary
       </DialogTrigger>
-      <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl grid-cols-[minmax(0,1fr)] overflow-y-auto rounded-2xl sm:rounded-2xl">
-        <DialogHeader className="pr-6 text-left">
+      <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl sm:rounded-2xl">
+        <DialogHeader className="min-w-0 shrink-0 pr-8 text-left">
           <DialogTitle>AI summary / AI 摘要</DialogTitle>
           <DialogDescription className="truncate" title={videoUrl}>
             {videoUrl}
           </DialogDescription>
         </DialogHeader>
 
-        <div aria-live="polite" aria-busy={isLoading}>
+        {/* Only the body scrolls, so the title stays put and the scrollbar sits inside the
+            rounded corners. */}
+        <div
+          aria-live="polite"
+          aria-busy={isLoading}
+          tabIndex={0}
+          className="-mr-3 min-h-0 overflow-y-auto pr-3 outline-none [scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]"
+        >
           {isLoading && (
             <p className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />

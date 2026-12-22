@@ -32,7 +32,7 @@ const STATUS_LABELS: Record<string, string> = {
 // Terminal states: no "in progress" pulse.
 const FINAL_STATUSES = new Set(["done", "error", "insufficient_credits"]);
 
-function truncate(text: string, max = 50) {
+function truncate(text: string, max = 40) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
@@ -66,13 +66,14 @@ function JobsTable({ jobs }: { jobs: JobRow[] }) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] text-left text-sm">
+      <table className="w-full min-w-[760px] text-left text-sm">
         <thead>
           <tr className="border-b border-border text-xs uppercase tracking-[0.14em] text-muted-foreground">
             <th className="px-5 py-3 font-semibold sm:px-6">Created</th>
             <th className="px-5 py-3 font-semibold sm:px-6">URL</th>
             <th className="px-5 py-3 font-semibold sm:px-6">Status</th>
             <th className="px-5 py-3 font-semibold sm:px-6">Transcript</th>
+            <th className="px-5 py-3 font-semibold sm:px-6">Summary</th>
           </tr>
         </thead>
         <tbody>
@@ -83,7 +84,10 @@ function JobsTable({ jobs }: { jobs: JobRow[] }) {
                   {formatDistanceToNow(new Date(job.created_at), { addSuffix: true })}
                 </time>
               </td>
-              <td className="px-5 py-3.5 font-medium sm:px-6" title={job.video_source_url}>
+              <td
+                className="whitespace-nowrap px-5 py-3.5 font-medium sm:px-6"
+                title={job.video_source_url}
+              >
                 {truncate(job.video_source_url)}
               </td>
               <td className="px-5 py-3.5 sm:px-6">
@@ -91,17 +95,21 @@ function JobsTable({ jobs }: { jobs: JobRow[] }) {
               </td>
               <td className="px-5 py-3.5 sm:px-6">
                 {job.status === "done" ? (
-                  <div className="flex items-center gap-5 whitespace-nowrap">
-                    <a
-                      href={`/api/jobs/${job.id}/transcript`}
-                      download={`transcript-${job.id.slice(0, 8)}.txt`}
-                      className="inline-flex items-center gap-1.5 font-semibold text-primary-glow transition-opacity hover:opacity-75"
-                    >
-                      <Download className="size-4" aria-hidden="true" />
-                      .txt
-                    </a>
-                    <SummaryDialog jobId={job.id} videoUrl={job.video_source_url} />
-                  </div>
+                  <a
+                    href={`/api/jobs/${job.id}/transcript`}
+                    download={`transcript-${job.id.slice(0, 8)}.txt`}
+                    className="inline-flex items-center gap-1.5 font-semibold text-primary-glow transition-opacity hover:opacity-75"
+                  >
+                    <Download className="size-4" aria-hidden="true" />
+                    .txt
+                  </a>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </td>
+              <td className="whitespace-nowrap px-5 py-3.5 sm:px-6">
+                {job.status === "done" ? (
+                  <SummaryDialog jobId={job.id} videoUrl={job.video_source_url} />
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}
