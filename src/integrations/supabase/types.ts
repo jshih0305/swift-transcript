@@ -190,7 +190,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_credit_transaction: {
+        Args: {
+          p_amount: number
+          p_description: string
+          p_job_id?: string
+          p_payment_intent_id?: string
+          p_type: string
+          p_user_id: string
+        }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
