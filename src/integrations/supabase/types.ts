@@ -87,6 +87,7 @@ export type Database = {
       }
       job_sessions: {
         Row: {
+          ai_summary: Json | null
           created_at: string
           id: string
           job_id: string
@@ -94,6 +95,7 @@ export type Database = {
           subtitle_txt_content: string | null
         }
         Insert: {
+          ai_summary?: Json | null
           created_at?: string
           id?: string
           job_id: string
@@ -101,6 +103,7 @@ export type Database = {
           subtitle_txt_content?: string | null
         }
         Update: {
+          ai_summary?: Json | null
           created_at?: string
           id?: string
           job_id?: string

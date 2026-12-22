@@ -22,6 +22,7 @@ bun run dev   # http://localhost:3000
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL (committed in `.env`) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Your Supabase publishable key (`sb_publishable_…`, browser-safe, RLS-gated; committed in `.env`) |
 | `SUPABASE_SECRET_KEY` | Supabase secret key (`sb_secret_…`). Server-only. Set it in Vercel (Production + Preview) and in an uncommitted `.env.local`. Never commit it. |
+| `OPENAI_API_KEY` | OpenAI API key used for AI summaries (`/api/jobs/[id]/summary`). Server-only; same handling as the Supabase secret key. |
 
 ## Deploying to Vercel
 

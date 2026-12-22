@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { AppHeader } from "@/components/AppHeader";
+import { SummaryDialog } from "@/components/SummaryDialog";
 
 export interface JobRow {
   id: string;
@@ -90,14 +91,17 @@ function JobsTable({ jobs }: { jobs: JobRow[] }) {
               </td>
               <td className="px-5 py-3.5 sm:px-6">
                 {job.status === "done" ? (
-                  <a
-                    href={`/api/jobs/${job.id}/transcript`}
-                    download={`transcript-${job.id.slice(0, 8)}.txt`}
-                    className="inline-flex items-center gap-1.5 font-semibold text-primary-glow transition-opacity hover:opacity-75"
-                  >
-                    <Download className="size-4" aria-hidden="true" />
-                    .txt
-                  </a>
+                  <div className="flex items-center gap-5 whitespace-nowrap">
+                    <a
+                      href={`/api/jobs/${job.id}/transcript`}
+                      download={`transcript-${job.id.slice(0, 8)}.txt`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-primary-glow transition-opacity hover:opacity-75"
+                    >
+                      <Download className="size-4" aria-hidden="true" />
+                      .txt
+                    </a>
+                    <SummaryDialog jobId={job.id} videoUrl={job.video_source_url} />
+                  </div>
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}
