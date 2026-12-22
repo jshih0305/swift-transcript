@@ -156,17 +156,14 @@ def block_insufficient(job: dict, minutes: int, balance: float) -> None:
 
 
 def deduct_credits(job: dict, minutes: int) -> float:
-    """Ledger row first, then the derived balance (read-then-write; one worker per job)."""
-    db.table("credit_transactions").insert({
-        "user_id": job["user_id"],
-        "amount": -minutes,
-        "type": "deduction",
-        "description": f"Transcribed {minutes} min video",
-        "job_id": job["id"],
-    }).execute()
-    new_balance = max(0.0, get_balance(job["user_id"]) - minutes)
-    db.table("profiles").update({"credits_balance": new_balance}).eq("id", job["user_id"]).execute()
-    return new_balance
+    """Ledger row and balance change in one database transaction. Returns the new balance."""
+    return float(db.rpc("apply_credit_transaction", {
+        "p_user_id": job["user_id"],
+        "p_amount": -minutes,
+        "p_type": "deduction",
+        "p_description": f"Transcribed {minutes} min video",
+        "p_job_id": job["id"],
+    }).execute().data)
 
 
 def transcribe_chunk(chunk_path: Path, language: str) -> str:

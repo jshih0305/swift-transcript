@@ -65,7 +65,8 @@ function TierCard({
   onBuy: () => void;
 }) {
   const perCredit = product.price_usd / product.credits;
-  const bonusPct = Math.round((1 - perCredit / baselinePerCredit) * 100);
+  // Extra credits per dollar compared with the smallest pack.
+  const bonusPct = Math.round((baselinePerCredit / perCredit - 1) * 100);
 
   return (
     <div className="glass-panel flex flex-col rounded-2xl p-6">

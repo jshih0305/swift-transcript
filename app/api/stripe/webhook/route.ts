@@ -43,40 +43,21 @@ export async function POST(req: Request) {
 
   const svc = createServiceClient();
 
-  // 1. Ledger row first. The unique index on stripe_payment_intent_id makes retries no-ops.
-  const { error: insertErr } = await svc.from("credit_transactions").insert({
-    user_id: userId,
-    amount: credits,
-    type: "purchase",
-    description: `Purchased ${credits} credits`,
-    stripe_payment_intent_id: paymentIntentId,
+  // Ledger row and balance change in one transaction. If anything fails, neither is saved and
+  // Stripe's retry starts clean; a repeated payment_intent hits the unique index (23505).
+  const { data: newBalance, error } = await svc.rpc("apply_credit_transaction", {
+    p_user_id: userId,
+    p_amount: credits,
+    p_type: "purchase",
+    p_description: `Purchased ${credits} credits`,
+    p_payment_intent_id: paymentIntentId,
   });
-  if (insertErr) {
-    if (insertErr.code === "23505") {
+  if (error) {
+    if (error.code === "23505") {
       return NextResponse.json({ received: true, duplicate: true });
     }
-    console.error("credit insert failed", insertErr);
-    return new NextResponse("db insert failed", { status: 500 });
-  }
-
-  // 2. Balance is derived from the ledger. If this fails, the ledger still holds the truth.
-  const { data: profile, error: readErr } = await svc
-    .from("profiles")
-    .select("credits_balance")
-    .eq("id", userId)
-    .single();
-  if (readErr) {
-    console.error("balance read failed", readErr);
-    return new NextResponse("balance read failed", { status: 500 });
-  }
-  const newBalance = Number(profile.credits_balance) + credits;
-  const { error: updateErr } = await svc
-    .from("profiles")
-    .update({ credits_balance: newBalance })
-    .eq("id", userId);
-  if (updateErr) {
-    console.error("balance update failed", updateErr);
-    return new NextResponse("balance update failed", { status: 500 });
+    console.error("credit purchase failed", error);
+    return new NextResponse("credit purchase failed", { status: 500 });
   }
 
   console.log("credited", { userId, credits, paymentIntentId, newBalance });
